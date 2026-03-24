@@ -1,0 +1,11 @@
+# Example for Emissary / Ambassador (maps to Envoy ext_authz over gRPC).
+# Point auth_service at the Kubernetes Service that fronts your Check() server.
+---
+apiVersion: getambassador.io/v3alpha1
+kind: AuthService
+metadata:
+  name: ext-auth-grpc
+spec:
+  auth_service: extauthz.default.svc.cluster.local:9000
+  proto: grpc
+  failure_mode_allow: false
